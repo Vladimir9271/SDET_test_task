@@ -36,6 +36,11 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
+Установка пакетов
+
+```powershell
+pip install -r requirements.txt
+```
 ## Запуск тестирования
 
 Запуск всех тестов:

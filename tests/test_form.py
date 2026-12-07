@@ -1,12 +1,9 @@
-"""Модуль автоматизированных тестов веб-формы.
+"""Модуль автоматизированных тестов."""
 
-Содержит позитивный сценарий отправки формы
-и негативный сценарий проверки обязательного поля Name.
-"""
 import allure
 
 from pages.form_page import FormPage
-from test_data import NAME, PASSWORD, EMAIL
+from data.user import NAME, PASSWORD, EMAIL
 
 
 @allure.title("TC-001 — Успешная отправка формы")
@@ -15,14 +12,7 @@ from test_data import NAME, PASSWORD, EMAIL
 @allure.feature("Form Fields")
 @allure.severity(allure.severity_level.CRITICAL)
 def test_form(driver):
-    """Проверяет успешную отправку корректно заполненной формы.
-
-    Заполняет поля формы тестовыми данными, отправляет форму
-    и проверяет текст появившегося диалогового окна.
-
-    Args:
-        driver (WebDriver): Веб-драйвер, предоставляемый фикстурой.
-    """
+    
     page = FormPage(driver)
 
     (
@@ -53,15 +43,7 @@ def test_form(driver):
 @allure.feature("Form Fields")
 @allure.severity(allure.severity_level.NORMAL)
 def test_invalid_name(driver):
-    """Проверяет блокировку отправки формы с пустым именем.
-
-    Заполняет остальные поля корректными данными, пытается
-    отправить форму и проверяет отсутствие диалогового окна
-    и состояние HTML-валидации поля Name.
-
-    Args:
-        driver (WebDriver): Веб-драйвер, предоставляемый фикстурой.
-    """
+    
     page = FormPage(driver)
 
     (

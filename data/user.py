@@ -1,4 +1,4 @@
-"""Test data generation."""
+"""Генерация данных для теста."""
 
 from faker import Faker
 
