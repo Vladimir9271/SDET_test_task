@@ -1,23 +1,28 @@
+"""Модуль автоматизированных тестов."""
+
 import allure
 
 from pages.form_page import FormPage
+from data.user import NAME, PASSWORD, EMAIL
 
 
 @allure.title("TC-001 — Успешная отправка формы")
 @allure.tag("Positive")
 @allure.description("Проверка заполнения и отправки формы")
 @allure.feature("Form Fields")
+@allure.severity(allure.severity_level.CRITICAL)
 def test_form(driver):
+    
     page = FormPage(driver)
 
     (
         page.open_form()
-        .fill_name("Vova")
-        .fill_password("123456")
+        .fill_name(NAME)
+        .fill_password(PASSWORD)
         .select_drinks()
         .select_color()
         .select_automation(1)
-        .fill_email("name@example.com")
+        .fill_email(EMAIL)
         .fill_message_with_tools()
         .submit()
     )
@@ -36,18 +41,19 @@ def test_form(driver):
 @allure.tag("Negative")        
 @allure.description("Проверка обязательности поля Name")
 @allure.feature("Form Fields")
-@allure.tag("Negative")
+@allure.severity(allure.severity_level.NORMAL)
 def test_invalid_name(driver):
+    
     page = FormPage(driver)
 
     (
         page.open_form()
         .fill_name("")
-        .fill_password("123456")
+        .fill_password(PASSWORD)
         .select_drinks()
         .select_color()
         .select_automation(1)
-        .fill_email("name@example.com")
+        .fill_email(EMAIL)
         .fill_message_with_tools()
         .submit()
     )

@@ -1,3 +1,5 @@
+"""Создание экземпляра браузера и скриншот при вылете теста"""
+
 import pytest
 import allure
 
@@ -7,6 +9,7 @@ from selenium.common.exceptions import WebDriverException
 
 @pytest.fixture
 def driver():
+    """Создаёт экземпляр браузера для выполнения теста."""
     browser = webdriver.Chrome()
     browser.maximize_window()
 
@@ -18,6 +21,7 @@ def driver():
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
+    """Обрабатывает результаты выполнения теста."""
     outcome = yield
     report = outcome.get_result()
 

@@ -1,2 +1,0 @@
-Tools count: 7
-Longest tool: Katalon Studio

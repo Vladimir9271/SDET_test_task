@@ -9,10 +9,11 @@ from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
+from config import FORM_URL
+
 
 class FormPage(BasePage):
-
-    URL = "https://practice-automation.com/form-fields/"
+    """Представление страницы в виде класса с методами для взаимодействия с ней."""
 
     NAME = PageElement(By.ID, "name-input")
     PASSWORD = PageElement(By.CSS_SELECTOR, "input[type='password']")
@@ -30,7 +31,7 @@ class FormPage(BasePage):
 
     @allure.step("Открытие страницы")
     def open_form(self):
-        self.open(self.URL)
+        self.open(FORM_URL)
         return self
 
     @allure.step("Заполнение имени")
@@ -68,10 +69,13 @@ class FormPage(BasePage):
         return self
 
     def get_tools(self):
+        """Получает список названий инструментов автоматизации."""
+        
         return [element.text for element in self.TOOLS]
 
     @allure.step("Формирование и заполнение сообщения")
     def fill_message_with_tools(self):
+        
         tools = self.get_tools()
 
         count = len(tools)
@@ -93,14 +97,18 @@ class FormPage(BasePage):
 
     @allure.step("Отправка формы")
     def submit(self):
+        
         self.click(self.SUBMIT)
         return self
     
     @allure.step("Проверка валидности имени")
     def is_name_valid(self):
+        
         return self.NAME.get_property("validity")["valid"]
     
     def is_alert_present(self):
+        """Проверяет наличие диалогового окна браузера."""
+        
         try:
             WebDriverWait(self.driver, 3).until(
                 EC.alert_is_present()
