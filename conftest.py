@@ -1,3 +1,9 @@
+"""Модуль конфигурации PyTest.
+
+Содержит фикстуру для управления браузером и хук
+для прикрепления скриншотов упавших тестов к отчёту Allure.
+"""
+
 import pytest
 import allure
 
@@ -7,6 +13,11 @@ from selenium.common.exceptions import WebDriverException
 
 @pytest.fixture
 def driver():
+    """Создаёт экземпляр браузера для выполнения теста.
+
+    После завершения теста закрывает браузер
+    и освобождает используемые ресурсы.
+    """
     browser = webdriver.Chrome()
     browser.maximize_window()
 
@@ -18,6 +29,12 @@ def driver():
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
+    """Обрабатывает результаты выполнения теста.
+
+    При падении теста на этапе выполнения получает
+    экземпляр веб-драйвера, создаёт скриншот текущего
+    состояния страницы и прикрепляет его к отчёту Allure.
+    """
     outcome = yield
     report = outcome.get_result()
 
